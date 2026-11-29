@@ -1,7 +1,7 @@
 <p align="center"><img src="app/icon-192.png" width="112" alt="Wiggle Room icon"></p>
 <h1 align="center">Wiggle Room</h1>
 <p align="center"><b>Your body is the controller.</b><br>Movement games for kids, played on the TV with just a phone.</p>
-<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.4.0</p>
+<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.5.1</p>
 
 | | |
 |---|---|
@@ -12,7 +12,7 @@
 
 A web app that uses the camera on a phone, tablet or computer to follow a child's body, and turns that into games. No console, controller or special camera.
 
-- **Ten games**, from popping bubbles to squeezing through foam walls
+- **Eleven games**, from popping bubbles to squeezing through foam walls
 - **Wiggle Mix**: four games in a row with one tap
 - **Made for small hands**: hold a hand over a picture to choose it, with spoken help
 - **Adjusts to the child**: two age levels, and pace that speeds up or eases off
@@ -27,6 +27,7 @@ A web app that uses the camera on a phone, tablet or computer to follow a child'
 | <img src="docs/games/fruit.jpg" width="110" alt=""> | **Fruit Splash** | swipes fruit | hands | ✓ |
 | <img src="docs/games/bubble.jpg" width="110" alt=""> | **Bubble Buddies** | pops bubbles to free little friends | hands | ✓ |
 | <img src="docs/games/scrub.jpg" width="110" alt=""> | **Scrub & Find** | brushes away sand or mud to uncover surprises | hands and arms | ✓ |
+| <img src="docs/games/drum.jpg" width="110" alt=""> | **Drum Jam** | hits drums as the balls land, bringing in a band | hands and arms | ✓ |
 | <img src="docs/games/hop.jpg" width="110" alt=""> | **Star Hop** | steps, jumps and ducks to catch stars | whole body | |
 | <img src="docs/games/dance.jpg" width="110" alt=""> | **Freeze Dance** | dances, then holds still | whole body | |
 | <img src="docs/games/balloon.jpg" width="110" alt=""> | **Balloon Keep-Up** | bats balloons to keep them up | hands | ✓ |
@@ -35,7 +36,7 @@ A web app that uses the camera on a phone, tablet or computer to follow a child'
 | <img src="docs/games/letter.jpg" width="110" alt=""> | **Letter Pop** | finds the letter or number called out | hands | ✓ |
 | <img src="docs/games/shape.jpg" width="110" alt=""> | **Shape Rush** | fits the hole in a foam wall: arm shapes, leans, squats | whole body | |
 
-Whole-body games follow one child. Standing still or holding arms out is designed not to score, though wild flailing can still earn a few points in Balloon Keep-Up.
+Whole-body games follow one child. Standing still or holding arms out is designed not to score, though wild flailing can still earn a few points in Balloon Keep-Up and Drum Jam, and slow, steady arm sweeps can earn more than that in Drum Jam.
 
 ## Quick start
 
@@ -56,7 +57,7 @@ Whole-body games follow one child. Standing still or holding arms out is designe
 4. Stand the phone sideways just above or below the TV, back camera toward the players.
 5. Before handing over: turn on Do Not Disturb, keep the phone charging, and use **Guided Access** (iPhone) or **App pinning** (Android).
 
-A tablet or phone also works on its own, propped in landscape with the front camera. Switch cameras on the start screen.
+A tablet or phone also works on its own, propped in landscape with the front camera facing the player. Tablets start on the front camera. Phones start on the back camera for TV play, so switch to front on the start screen. The choice is remembered.
 
 ### Laptop or PC
 
@@ -74,6 +75,7 @@ Connect to the TV by HDMI, put a wide-angle USB webcam just above or below the s
 ### Game notes
 
 - **Scrub & Find** alternates Dino Dig and Muddy Wash. A "Here!" ring points at what is left if a child stalls.
+- **Drum Jam**: a ball flies to a drum, lands and waits a moment, so camera and TV delay do not make a child late. Hits close to the landing score more, and a run of catches adds bass, chords and melody. Hammering every drum at once scores very little.
 - **Shape Rush** has eight walls: Big T, Big V, Cactus, Rocket, Up and Down, Airplane, Frog Squat and Duck Under. The shape counts if it is there as the wall arrives, and a miss costs nothing. Leg poses are not tracked.
 
 ## Grown-ups menu
