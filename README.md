@@ -1,7 +1,7 @@
 <p align="center"><img src="app/icon-192.png" width="112" alt="Wiggle Room icon"></p>
 <h1 align="center">Wiggle Room</h1>
 <p align="center"><b>Your body is the controller.</b><br>Movement games for kids, played on the TV with just a phone.</p>
-<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.5.1</p>
+<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.5.2</p>
 
 | | |
 |---|---|
@@ -74,7 +74,7 @@ Connect to the TV by HDMI, put a wide-angle USB webcam just above or below the s
 
 ### Game notes
 
-- **Scrub & Find** alternates Dino Dig and Muddy Wash. A "Here!" ring points at what is left if a child stalls.
+- **Scrub & Find** alternates Dino Dig and Muddy Wash. Brisk scrubbing counts and slow drifting does not, so a picture is not cleared by accident. A "Here!" ring points at what is left if a child stalls.
 - **Drum Jam**: a ball flies to a drum, lands and waits a moment, so camera and TV delay do not make a child late. Hits close to the landing score more, and a run of catches adds bass, chords and melody. Hammering every drum at once scores very little.
 - **Shape Rush** has eight walls: Big T, Big V, Cactus, Rocket, Up and Down, Airplane, Frog Squat and Duck Under. The shape counts if it is there as the wall arrives, and a miss costs nothing. Leg poses are not tracked.
 

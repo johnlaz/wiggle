@@ -342,7 +342,7 @@ button{font:inherit;color:inherit;border:0;cursor:pointer;background:none}
 <script>
 "use strict";
 /* ───────── basics ───────── */
-const VERSION = '1.5.1';
+const VERSION = '1.5.2';
 const H = 720, TAU = Math.PI * 2;
 let W = 1280;                 // widens to match wide phone screens (see resize)
 const MP = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.32'; // pinned: do not bump without checking for telemetry
@@ -2204,7 +2204,13 @@ function paintMess(canvas, kind) {
 
 function scrubDiscover(env) {
   const little = env.little, COLS = 32, ROWS = 18, CELLS = COLS * ROWS;
-  const radius = (little ? 98 : 78) / Math.sqrt(env.pace), STRENGTH = little ? 1 : .17, NEED = little ? .76 : .83;
+  const radius = (little ? 98 : 78) / Math.sqrt(env.pace), NEED = little ? .73 : .83;
+  /* how much one stamp wipes. On camera only brisk movement counts, so drifting hands do not clear the picture.
+     A finger is always on purpose, so touch rubs harder */
+  const STRENGTH = env.camera ? (little ? .55 : .38) : (little ? .7 : .36);
+  /* however many hands join in, a picture lasts at least about this long (seconds) */
+  const LASTS = (little ? 13 : 14) / env.pace, FLOW = CELLS * NEED / LASTS;
+  let budget = FLOW, ease = 1;
   const mess = document.createElement('canvas'); mess.width = 640; mess.height = 360;
   const mg = mess.getContext('2d'), dirt = new Float32Array(CELLS), last = new Map();
   /* a soft round eraser, made once */
@@ -2219,38 +2225,43 @@ function scrubDiscover(env) {
   function next() {
     const pile = piles[digNext ? 'dig' : 'wash']; scene = pile.shift(); pile.push(scene); digNext = !digNext;
     messKind = scene.dig ? 'sand' : ++washCount % 2 ? 'mud' : 'foam';
+    budget = FLOW; ease = 1;
     paintMess(mess, messKind); dirt.fill(0); last.clear(); cleared = steps = best = stalled = 0; need = NEED; hint = null; phase = 'cover'; since = 0; ask();
   }
   function stamp(x, y, r, strength) {
     const kx = mess.width / W, ky = mess.height / H;
-    mg.globalCompositeOperation = 'destination-out'; mg.globalAlpha = strength;
+    mg.globalCompositeOperation = 'destination-out'; mg.globalAlpha = Math.min(1, strength * 1.5);
     mg.drawImage(eraser, (x - r) * kx, (y - r) * ky, r * 2 * kx, r * 2 * ky);
     mg.globalCompositeOperation = 'source-over'; mg.globalAlpha = 1;
     const cw = W / COLS, ch = H / ROWS, reach = r * .82;
     for (let j = Math.max(0, (y - reach) / ch | 0); j <= Math.min(ROWS - 1, (y + reach) / ch | 0); j++)
       for (let i = Math.max(0, (x - reach) / cw | 0); i <= Math.min(COLS - 1, (x + reach) / cw | 0); i++) {
         const n = j * COLS + i; if (dirt[n] >= 1 || Math.hypot((i + .5) * cw - x, (j + .5) * ch - y) > reach) continue;
-        dirt[n] += strength; if (dirt[n] >= 1) cleared++;
+        const gain = Math.min(strength, 1 - dirt[n]); dirt[n] += gain; cleared += gain; budget -= gain;
       }
   }
-  /* rub along the path each hand has travelled, so quick waves leave no gaps and still hands do nothing */
+  /* rub along the path each hand has travelled, so quick waves leave no gaps. Still or slowly drifting hands do nothing */
   function rub() {
     let any = null;
     for (const p of env.hands()) {
       let from = last.get(p.key);
       if (!from || t - from.t > .35 || Math.hypot(p.x - from.x, p.y - from.y) > 700) {
-        last.set(p.key, from = { x: p.x, y: p.y, t });
+        last.set(p.key, from = { x: p.x, y: p.y, t, since: t });
         if (!env.camera) { stamp(p.x, p.y, radius, little ? 1 : .6); any = p; }
         continue;
       }
       from.t = t;
       const d = Math.hypot(p.x - from.x, p.y - from.y), gap = radius * .35, n = d / gap | 0;
-      if (!n) continue;
-      let x = from.x, y = from.y;
-      for (let i = 0; i < n; i++) { x += (p.x - from.x) / d * gap; y += (p.y - from.y) / d * gap; stamp(x, y, radius, STRENGTH); }
-      from.x = x; from.y = y; any = p;
+      if (!n) { if (t - from.since > .25) Object.assign(from, { x: p.x, y: p.y, since: t }); continue; }
+      /* a real scrub is brisk: nothing below a stroll, full strength from a good wipe */
+      const brisk = env.camera ? clamp((d / Math.max(.016, t - from.since) - 200) / 300, 0, 1) : 1, strength = STRENGTH * brisk * ease;
+      const x0 = from.x, y0 = from.y;
+      Object.assign(from, { x: p.x, y: p.y, since: t });
+      if (!brisk) continue;
+      for (let i = 1; i <= n; i++) { const k = i * gap / d; stamp(x0 + (p.x - x0) * k, y0 + (p.y - y0) * k, radius, strength); }
+      any = p;
       const elbow = env.elbow(p);                              // the whole forearm wipes too, like a windscreen wiper
-      if (elbow) for (const k of [.45, .72]) stamp(lerp(elbow.x, p.x, k), lerp(elbow.y, p.y, k), radius * .6, STRENGTH * Math.min(n, 3));
+      if (elbow) for (const k of [.45, .72]) stamp(lerp(elbow.x, p.x, k), lerp(elbow.y, p.y, k), radius * .6, strength * Math.min(n, 2) * .7);
       if (spray <= 0) env.juice.burst(p.x, p.y, messKind === 'sand' ? '#f2d596' : messKind === 'mud' ? '#8b5a35' : '#fff', 4, 330);
     }
     if (any) { if (spray <= 0) spray = .09; if (swish <= 0) { swish = .13; env.sound('scrub', messKind === 'sand' ? 0 : 1); } }
@@ -2260,7 +2271,7 @@ function scrubDiscover(env) {
     let bestN = 0, at = null;
     for (let j = 0; j < 3; j++) for (let i = 0; i < 5; i++) {
       let n = 0, sx = 0, sy = 0;
-      for (let y = j * 6; y < j * 6 + 6; y++) for (let x = Math.round(i * COLS / 5); x < Math.round((i + 1) * COLS / 5); x++) if (dirt[y * COLS + x] < 1) { n++; sx += x + .5; sy += y + .5; }
+      for (let y = j * 6; y < j * 6 + 6; y++) for (let x = Math.round(i * COLS / 5); x < Math.round((i + 1) * COLS / 5); x++) { const left = 1 - dirt[y * COLS + x]; if (left > 0) { n += left; sx += (x + .5) * left; sy += (y + .5) * left; } }
       if (n > bestN) bestN = n, at = { x: sx / n * W / COLS, y: clamp(sy / n * H / ROWS, 210, 590) };
     }
     return at;
@@ -2304,12 +2315,13 @@ function scrubDiscover(env) {
       if (!phase) next();
       if (phase === 'cover') { if (since > .55) { phase = 'scrub'; since = 0; last.clear(); } return; }
       if (phase === 'found') { if (since > (little ? 3.4 : 2.8)) next(); return; }
+      budget = Math.min(FLOW, budget + FLOW * dt); ease = env.camera ? clamp(budget / (FLOW * .5), .05, 1) : 1;
       rub();
       const frac = cleared / CELLS, mark = Math.min(8, Math.floor(frac / need * 9));
       if (mark > steps) { me.score += mark - steps; steps = mark; env.sound('tick'); }
       if (frac > best + .015) { best = frac; stalled = 0; hint = null; } else stalled += dt;
-      if (stalled > 6 && frac > .5) need = Math.max(.55, need - dt * .025);       // nearly there: let the last corners go
-      if (stalled > 3.5 && !hint) { hint = patch(); if (t - hinted > 8) { hinted = t; env.say(frac > .4 ? 'Over here!' : 'Wave your hands to scrub!', 0); } }
+      if (stalled > 6 && frac > .62) need = Math.max(.62, need - dt * .025);       // nearly there: let the last corners go
+      if (stalled > 3.5 && !hint) { hint = patch(); if (t - hinted > 8) { hinted = t; env.say(frac > .4 ? 'Over here!' : 'Scrub fast to wipe it away!', 0); } }
       if (frac >= need) found();
     },
     draw(g) {
@@ -2331,8 +2343,8 @@ function scrubDiscover(env) {
   });
 }
 
-GAMES.splice(2, 0, { id: 'scrub', name: 'Scrub & Find', blurb: 'Wipe and discover', make: scrubDiscover, goals: [30, 66], tool: true,
-  how: 'Wave both hands to wipe it all away. What is hiding?', howBig: 'Scrub fast with both hands. Find as many surprises as you can!',
+GAMES.splice(2, 0, { id: 'scrub', name: 'Scrub & Find', blurb: 'Wipe and discover', make: scrubDiscover, goals: [20, 40], tool: true,
+  how: 'Scrub fast with both hands to wipe it all away. What is hiding?', howBig: 'Scrub fast with both hands. Find as many surprises as you can!',
   art(g, w, h, t) {
     const sweep = 700 + Math.sin(t * 1.6) * 90;
     SCENES.dig[1].draw(g, 1200, 920, t, 1);
