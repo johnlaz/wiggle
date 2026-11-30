@@ -1,18 +1,20 @@
 <p align="center"><img src="app/icon-192.png" width="112" alt="Wiggle Room icon"></p>
 <h1 align="center">Wiggle Room</h1>
 <p align="center"><b>Your body is the controller.</b><br>Movement games for kids, played on the TV with just a phone.</p>
-<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.5.2</p>
+<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.6.0</p>
 
 | | |
 |---|---|
 | ![Game menu with Wiggle Mix](docs/shots/menu.jpg) | ![Star Hop](docs/shots/hop.jpg) |
 | ![Muddy Wash in Scrub & Find](docs/shots/wash.jpg) | ![Dino Dig in Scrub & Find](docs/shots/dig.jpg) |
 
+<p align="center"><a href="https://johnlaz.github.io/wiggle/">Watch a short gameplay clip</a> (recorded with a simulated player)</p>
+
 ## What it is
 
 A web app that uses the camera on a phone, tablet or computer to follow a child's body, and turns that into games. No console, controller or special camera.
 
-- **Eleven games**, from popping bubbles to squeezing through foam walls
+- **Twelve games**, from popping bubbles to squeezing through foam walls
 - **Wiggle Mix**: four games in a row with one tap
 - **Made for small hands**: hold a hand over a picture to choose it, with spoken help
 - **Adjusts to the child**: two age levels, and pace that speeds up or eases off
@@ -28,6 +30,7 @@ A web app that uses the camera on a phone, tablet or computer to follow a child'
 | <img src="docs/games/bubble.jpg" width="110" alt=""> | **Bubble Buddies** | pops bubbles to free little friends | hands | ✓ |
 | <img src="docs/games/scrub.jpg" width="110" alt=""> | **Scrub & Find** | brushes away sand or mud to uncover surprises | hands and arms | ✓ |
 | <img src="docs/games/drum.jpg" width="110" alt=""> | **Drum Jam** | hits drums as the balls land, bringing in a band | hands and arms | ✓ |
+| <img src="docs/games/bugs.jpg" width="110" alt=""> | **Bug Catcher** | claps hands around fireflies to fill a jar | both hands | ✓ |
 | <img src="docs/games/hop.jpg" width="110" alt=""> | **Star Hop** | steps, jumps and ducks to catch stars | whole body | |
 | <img src="docs/games/dance.jpg" width="110" alt=""> | **Freeze Dance** | dances, then holds still | whole body | |
 | <img src="docs/games/balloon.jpg" width="110" alt=""> | **Balloon Keep-Up** | bats balloons to keep them up | hands | ✓ |
@@ -75,6 +78,7 @@ Connect to the TV by HDMI, put a wide-angle USB webcam just above or below the s
 ### Game notes
 
 - **Scrub & Find** alternates Dino Dig and Muddy Wash. Brisk scrubbing counts and slow drifting does not, so a picture is not cleared by accident. A "Here!" ring points at what is left if a child stalls.
+- **Bug Catcher**: put a hand on each side of a bug until the ring turns green, then clap. Clapping without aiming scares bugs away. Big kids leave the bees alone.
 - **Drum Jam**: a ball flies to a drum, lands and waits a moment, so camera and TV delay do not make a child late. Hits close to the landing score more, and a run of catches adds bass, chords and melody. Hammering every drum at once scores very little.
 - **Shape Rush** has eight walls: Big T, Big V, Cactus, Rocket, Up and Down, Airplane, Frog Squat and Duck Under. The shape counts if it is there as the wall arrives, and a miss costs nothing. Leg poses are not tracked.
 
@@ -123,7 +127,7 @@ Also here: voice choice, camera choice, reset scores and stickers, and a note to
 
 - **Run it:** serve the folder over https (or localhost) and open `app/`. GitHub Pages works as is.
 - **Release:** change `VERSION` in `app/index.html` and `SHELL` in `app/sw.js` together.
-- **Two copies:** `johnlaz/wiggle` is the released copy and `johnlaz/test` is for trying changes. They share one web address, so each keeps its own offline files, and the `/test/` copy keeps its own settings and stickers.
+- **Two copies:** changes go to `johnlaz/wiggle`. `johnlaz/test` is for trying major changes first. They share one web address, so each keeps its own offline files, and the `/test/` copy keeps its own settings and stickers.
 - **Speed:** body tracking runs in a background thread and falls back to the page if a browser cannot do that. A stalled tracker is restarted. Hands are predicted slightly ahead to hide camera delay.
 - **Self-host the model:** place `pose_landmarker_lite.task` in `app/`.
 
