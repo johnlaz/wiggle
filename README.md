@@ -1,10 +1,11 @@
 <p align="center"><img src="app/icon-192.png" width="112" alt="Wiggle Room icon"></p>
 <h1 align="center">Wiggle Room</h1>
 <p align="center"><b>Your body is the controller.</b><br>Movement games for kids, played on the TV with just a phone.</p>
-<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.7.0</p>
+<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.8.0</p>
 
 | | |
 |---|---|
+| ![Sky Flyer](docs/shots/sky.jpg) | ![Tennis](docs/shots/tennis.jpg) |
 | ![Game menu with Wiggle Mix](docs/shots/menu.jpg) | ![Star Hop](docs/shots/hop.jpg) |
 | ![Muddy Wash in Scrub & Find](docs/shots/wash.jpg) | ![Dino Dig in Scrub & Find](docs/shots/dig.jpg) |
 
@@ -14,7 +15,7 @@
 
 A web app that uses the camera on a phone, tablet or computer to follow a child's body, and turns that into games. No console, controller or special camera.
 
-- **Thirteen games**, from popping bubbles to bowling and squeezing through foam walls
+- **Fifteen games**, from popping bubbles to tennis and flying a dragon through a sunset
 - **Mirror mode**: the child sees themselves on screen with the game around them
 - **Wiggle Mix**: four games in a row with one tap
 - **Made for small hands**: hold a hand over a picture to choose it, with spoken help
@@ -29,10 +30,12 @@ A web app that uses the camera on a phone, tablet or computer to follow a child'
 |---|---|---|---|:---:|
 | <img src="docs/games/fruit.jpg" width="110" alt=""> | **Fruit Splash** | swipes fruit | hands | ✓ |
 | <img src="docs/games/bubble.jpg" width="110" alt=""> | **Bubble Buddies** | pops bubbles to free little friends | hands | ✓ |
+| <img src="docs/games/sky.jpg" width="110" alt=""> | **Sky Flyer** | flaps to climb, leans to steer, ducks under arches | whole body | |
 | <img src="docs/games/scrub.jpg" width="110" alt=""> | **Scrub & Find** | brushes away sand or mud to uncover surprises | hands and arms | ✓ |
 | <img src="docs/games/drum.jpg" width="110" alt=""> | **Drum Jam** | hits drums as the balls land, bringing in a band | hands and arms | ✓ |
 | <img src="docs/games/bugs.jpg" width="110" alt=""> | **Bug Catcher** | claps hands around fireflies to fill a jar | both hands | ✓ |
 | <img src="docs/games/hop.jpg" width="110" alt=""> | **Star Hop** | steps, jumps and ducks to catch stars | whole body | |
+| <img src="docs/games/tennis.jpg" width="110" alt=""> | **Tennis** | swings an arm to rally with Wig | arm | |
 | <img src="docs/games/bowl.jpg" width="110" alt=""> | **Bowling** | steps to aim, swings an arm up to roll | arm and stepping | take turns |
 | <img src="docs/games/dance.jpg" width="110" alt=""> | **Freeze Dance** | dances, then holds still | whole body | |
 | <img src="docs/games/balloon.jpg" width="110" alt=""> | **Balloon Keep-Up** | bats balloons to keep them up | hands | ✓ |
@@ -89,6 +92,9 @@ Turns the live camera picture into the background, with the things to touch arou
 
 ### Game notes
 
+- **Sky Flyer**: pick the bird or the dragon on the instructions screen. The wings copy the child's arms, and each downward flap lifts. Rings and stars score, arches need a duck, rock spires need a lean the other way. Bumping something costs no points. Every flight ends at the nest, so a child who only stands there still picks up a few points (one star). On a touch screen, slide to steer, tap high to flap and hold low to duck.
+- **Tennis**: the player runs to the ball by itself; the child only swings. Swing when the ring turns green. Good timing can send the ball past Wig for a point, and every fifth hit in a row earns a bonus. Either arm works. Swinging nonstop still returns some balls, but timed swings score more. On a touch screen, tap.
+- Sky Flyer and Tennis are new in 1.8.0 and have been tested only with a simulated player.
 - **Scrub & Find** alternates Dino Dig and Muddy Wash. Brisk scrubbing counts and slow drifting does not, so a picture is not cleared by accident. A "Here!" ring points at what is left if a child stalls.
 - **Bowling**: four frames for little kids (with bumpers), five for big kids (with gutters). Step left or right to aim, let an arm hang, then swing it up in front. A faster swing rolls faster. Standing still or holding arms out never rolls. Kids can take turns. It ends after the last frame, not on the clock, and is not part of Wiggle Mix. On a touch screen, flick up.
 - **Bug Catcher**: put a hand on each side of a bug until the ring turns green, then clap. Clapping without aiming scares bugs away. Big kids leave the bees alone.
