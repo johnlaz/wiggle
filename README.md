@@ -1,7 +1,7 @@
 <p align="center"><img src="app/icon-192.png" width="112" alt="Wiggle Room icon"></p>
 <h1 align="center">Wiggle Room</h1>
 <p align="center"><b>Your body is the controller.</b><br>Movement games for kids, played on the TV with just a phone.</p>
-<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.6.0</p>
+<p align="center"><a href="https://johnlaz.github.io/wiggle/app/"><b>▶ Play now</b></a> &nbsp;·&nbsp; <a href="https://johnlaz.github.io/wiggle/">Web page</a> &nbsp;·&nbsp; Version 1.7.0</p>
 
 | | |
 |---|---|
@@ -14,7 +14,8 @@
 
 A web app that uses the camera on a phone, tablet or computer to follow a child's body, and turns that into games. No console, controller or special camera.
 
-- **Twelve games**, from popping bubbles to squeezing through foam walls
+- **Thirteen games**, from popping bubbles to bowling and squeezing through foam walls
+- **Mirror mode**: the child sees themselves on screen with the game around them
 - **Wiggle Mix**: four games in a row with one tap
 - **Made for small hands**: hold a hand over a picture to choose it, with spoken help
 - **Adjusts to the child**: two age levels, and pace that speeds up or eases off
@@ -32,6 +33,7 @@ A web app that uses the camera on a phone, tablet or computer to follow a child'
 | <img src="docs/games/drum.jpg" width="110" alt=""> | **Drum Jam** | hits drums as the balls land, bringing in a band | hands and arms | ✓ |
 | <img src="docs/games/bugs.jpg" width="110" alt=""> | **Bug Catcher** | claps hands around fireflies to fill a jar | both hands | ✓ |
 | <img src="docs/games/hop.jpg" width="110" alt=""> | **Star Hop** | steps, jumps and ducks to catch stars | whole body | |
+| <img src="docs/games/bowl.jpg" width="110" alt=""> | **Bowling** | steps to aim, swings an arm up to roll | arm and stepping | take turns |
 | <img src="docs/games/dance.jpg" width="110" alt=""> | **Freeze Dance** | dances, then holds still | whole body | |
 | <img src="docs/games/balloon.jpg" width="110" alt=""> | **Balloon Keep-Up** | bats balloons to keep them up | hands | ✓ |
 | <img src="docs/games/goalie.jpg" width="110" alt=""> | **Super Goalie** | blocks shots | hands and stepping | |
@@ -54,7 +56,7 @@ Whole-body games follow one child. Standing still or holding arms out is designe
 
 ### Phone to TV
 
-1. Open [the app](https://johnlaz.github.io/wiggle/app/). iPhone: Share, then **Add to Home Screen**. Android Chrome: menu, then **Install app**.
+1. Open [the app](https://johnlaz.github.io/wiggle/app/). iPhone: Share, then **Add to Home Screen**. Android Chrome: menu, then **Install app**. If it was installed before version 1.7.0, remove it and install it again so Exit can bring back the system buttons.
 2. Press **Play** once on Wi-Fi so the tracking engine downloads.
 3. Connect a USB-C hub with HDMI and power pass-through. Use screen mirroring and set the TV to **Game Mode**. A wire has much less delay than AirPlay or Chromecast.
 4. Stand the phone sideways just above or below the TV, back camera toward the players.
@@ -69,15 +71,26 @@ Connect to the TV by HDMI, put a wide-angle USB webcam just above or below the s
 ## How to play
 
 - **Choose** by reaching out and holding a hand over a button. Hands resting on the tummy or at the sides do nothing.
-- **Menu**: six games a page. The big arrows or a finger swipe turn pages.
+- **Menu**: up to six games a page. The big arrows or a finger swipe turn pages.
 - **Wiggle Mix**: alternates hand games and whole-body games, shows what is next with a countdown, waits if nobody is in view, and can be stopped at any point.
 - **Step-back prompt**: a yellow border appears if a player is too close or near the edge of the picture.
 - **Pause**: hold a hand on the Pause button.
 - **See the games**: browse and try them by touch, with no camera.
+- **Exit**: on the start screen and game menu. Tap twice. It turns the camera off and leaves full screen; if the device will not let a web app close itself, it says to swipe up or press Home.
+
+### Mirror mode
+
+Turns the live camera picture into the background, with the things to touch around the child. Switch it on from a game's instructions screen or in Grown-ups. It is off to begin with.
+
+- Works in Fruit Splash, Bubble Buddies, Drum Jam, Bug Catcher, Balloon Keep-Up and Letter Pop. The others play as usual.
+- The picture zooms toward the child and holds still while they move a little. It follows when they step well to one side, so things near the edges may need a step or a lean.
+- Standing closer gives a sharper picture. The effects can trail the live picture slightly.
+- New in 1.7.0 and tested only with a simulated camera.
 
 ### Game notes
 
 - **Scrub & Find** alternates Dino Dig and Muddy Wash. Brisk scrubbing counts and slow drifting does not, so a picture is not cleared by accident. A "Here!" ring points at what is left if a child stalls.
+- **Bowling**: four frames for little kids (with bumpers), five for big kids (with gutters). Step left or right to aim, let an arm hang, then swing it up in front. A faster swing rolls faster. Standing still or holding arms out never rolls. Kids can take turns. It ends after the last frame, not on the clock, and is not part of Wiggle Mix. On a touch screen, flick up.
 - **Bug Catcher**: put a hand on each side of a bug until the ring turns green, then clap. Clapping without aiming scares bugs away. Big kids leave the bees alone.
 - **Drum Jam**: a ball flies to a drum, lands and waits a moment, so camera and TV delay do not make a child late. Hits close to the landing score more, and a run of catches adds bass, chords and melody. Hammering every drum at once scores very little.
 - **Shape Rush** has eight walls: Big T, Big V, Cactus, Rocket, Up and Down, Airplane, Frog Squat and Duck Under. The shape counts if it is there as the wall arrives, and a miss costs nothing. Leg poses are not tracked.
@@ -97,6 +110,7 @@ Press and hold **Grown-ups** with a finger for 2 seconds.
 | Hover-to-pick speed | Normal, Slow, Quick |
 | Sound effects, Music, Spoken help | On, Off |
 | Stretch break | Every 15, 20 or 10 minutes, Off |
+| Mirror mode (see yourself) | Off, On |
 | Camera window in games | Off, On |
 | Speed meter | Off, On |
 

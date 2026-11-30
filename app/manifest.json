@@ -4,7 +4,7 @@
   "description": "Camera-powered movement games for kids. Video stays on the device.",
   "start_url": "./",
   "scope": "./",
-  "display": "fullscreen",
+  "display": "standalone",
   "orientation": "landscape",
   "background_color": "#24124f",
   "theme_color": "#24124f",
